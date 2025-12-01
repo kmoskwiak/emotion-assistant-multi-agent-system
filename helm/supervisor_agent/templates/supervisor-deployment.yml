@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: supervisor-deployment
+  namespace: {{ .Release.Namespace }}
+  labels:
+    name: supervisor-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: supervisor-deployment
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        name: supervisor-deployment
+    spec:
+      containers:
+        - name: supervisor-deployment
+          image: {{ .Values.IMAGE }}
+          imagePullPolicy: Always
+          env:
+            - name: GOOGLE_GENAI_USE_VERTEXAI
+              valueFrom:
+                secretKeyRef:
+                  name: supervisor-secrets
+                  key: GOOGLE_GENAI_USE_VERTEXAI
+            - name: GOOGLE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: supervisor-secrets
+                  key: GOOGLE_API_KEY
+            - name: PORT
+              value: "8080"
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP

@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: emotion-agent-deployment
+  namespace: {{ .Release.Namespace }}
+  labels:
+    name: emotion-agent-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: emotion-agent-deployment
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        name: emotion-agent-deployment
+    spec:
+      containers:
+        - name: emotion-agent-deployment
+          image: {{ .Values.IMAGE }}
+          imagePullPolicy: Always
+          env:
+            - name: GOOGLE_GENAI_USE_VERTEXAI
+              valueFrom:
+                secretKeyRef:
+                  name: emotion-agent-secrets
+                  key: GOOGLE_GENAI_USE_VERTEXAI
+            - name: GOOGLE_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: emotion-agent-secrets
+                  key: GOOGLE_API_KEY
+            - name: SUPERVISOR_AGENT_URL
+              valueFrom:
+                secretKeyRef:
+                  name: emotion-agent-secrets
+                  key: SUPERVISOR_AGENT_URL
+            - name: SUPERVISOR_PORT
+              valueFrom:
+                secretKeyRef:
+                  name: emotion-agent-secrets
+                  key: SUPERVISOR_PORT
+            - name: PORT
+              value: "8080"
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP

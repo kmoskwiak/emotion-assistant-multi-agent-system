@@ -1,0 +1,5 @@
+IMAGE: ghcr.io/kmoskwiak/emotion_agent:latest
+GOOGLE_GENAI_USE_VERTEXAI: 0
+GOOGLE_API_KEY: secret
+SUPERVISOR_AGENT_URL: http://supervisor-agent.agents.svc.cluster.local
+SUPERVISOR_PORT: 8080

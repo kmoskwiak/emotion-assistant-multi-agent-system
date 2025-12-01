@@ -1,0 +1,6 @@
+.env
+memory.db
+sessions.db
+venv
+__pycache__
+.DS_Store
